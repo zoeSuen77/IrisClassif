@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>week2</title>
+  <style>
+    body {
+      font-family: "Songti SC", "SimSun", serif;
+      font-size: 12pt;
+      line-height: 1.65;
+      color: #111;
+    }
+    h1 {
+      font-size: 18pt;
+      text-align: center;
+      margin: 0 0 18pt;
+    }
+    h2 {
+      font-size: 14pt;
+      margin: 14pt 0 6pt;
+    }
+    p {
+      margin: 6pt 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8pt 0 12pt;
+    }
+    th, td {
+      border: 1px solid #555;
+      padding: 5pt 7pt;
+      text-align: left;
+    }
+    th {
+      font-weight: bold;
+      background: #f2f2f2;
+    }
+    code {
+      font-family: "Menlo", "Consolas", monospace;
+      font-size: 10.5pt;
+    }
+  </style>
+</head>
+<body>
+  <h1>第二阶段工作记录：鸢尾花数据集初步分析</h1>
+
+  <h2>1. 本阶段任务</h2>
+  <p>本阶段围绕 Iris 鸢尾花数据集完成数据加载、数据概览、类别统计、基础可视化和数据集说明整理，为后续分类模型训练做准备。</p>
+
+  <h2>2. 数据加载与 DataFrame 转换</h2>
+  <p>使用 <code>sklearn.datasets.load_iris</code> 直接加载鸢尾花数据集，并使用 Pandas 将特征数据转换为 DataFrame。</p>
+  <p>在 DataFrame 中保留 4 个特征列，同时增加数值标签列 <code>target</code> 和类别名称列 <code>species</code>，便于查看与统计。</p>
+
+  <h2>3. 数据基本情况</h2>
+  <table>
+    <tr>
+      <th>项目</th>
+      <th>结果</th>
+    </tr>
+    <tr>
+      <td>样本数量</td>
+      <td>150</td>
+    </tr>
+    <tr>
+      <td>特征数量</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>类别数量</td>
+      <td>3</td>
+    </tr>
+  </table>
+  <p>数据加载后查看了前 5 行样本，确认每条样本包含花萼长度、花萼宽度、花瓣长度和花瓣宽度等特征。</p>
+
+  <h2>4. 特征说明</h2>
+  <table>
+    <tr>
+      <th>特征名称</th>
+      <th>含义</th>
+    </tr>
+    <tr>
+      <td><code>sepal length (cm)</code></td>
+      <td>花萼长度</td>
+    </tr>
+    <tr>
+      <td><code>sepal width (cm)</code></td>
+      <td>花萼宽度</td>
+    </tr>
+    <tr>
+      <td><code>petal length (cm)</code></td>
+      <td>花瓣长度</td>
+    </tr>
+    <tr>
+      <td><code>petal width (cm)</code></td>
+      <td>花瓣宽度</td>
+    </tr>
+  </table>
+
+  <h2>5. 类别标签与样本分布</h2>
+  <table>
+    <tr>
+      <th>数值标签</th>
+      <th>英文类别</th>
+      <th>样本数</th>
+    </tr>
+    <tr>
+      <td>0</td>
+      <td><code>setosa</code></td>
+      <td>50</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td><code>versicolor</code></td>
+      <td>50</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><code>virginica</code></td>
+      <td>50</td>
+    </tr>
+  </table>
+  <p>三类鸢尾花样本数量相同，说明该数据集类别分布均衡，适合用于分类任务入门练习。</p>
+
+  <h2>6. 可视化分析</h2>
+  <p>在 <code>getdata.ipynb</code> 中完成了以下图形绘制：</p>
+  <p>1. 特征分布图：比较不同类别在各个特征上的取值分布。</p>
+  <p>2. 散点图：使用花瓣长度和花瓣宽度观察类别之间的分离情况。</p>
+  <p>3. 箱线图：比较不同类别在各特征上的范围、中位数和离散程度。</p>
+  <p>初步观察发现，<code>setosa</code> 在花瓣长度和花瓣宽度上与另外两类差异较明显，<code>versicolor</code> 与 <code>virginica</code> 在部分范围上存在重叠。</p>
+
+  <h2>7. 本阶段成果</h2>
+  <p>1. 完成 Iris 数据集直接加载。</p>
+  <p>2. 完成数据转 DataFrame、前 5 行查看和基本规模统计。</p>
+  <p>3. 完成三类标签含义整理与类别样本分布统计。</p>
+  <p>4. 完成特征分布图、散点图和箱线图绘制。</p>
+  <p>5. 完成简短数据集说明文档，为后续建模分析提供基础。</p>
+
+  <h2>8. 下一步计划</h2>
+  <p>后续将继续进行训练集与测试集划分，选择分类模型进行训练，并使用准确率等指标评估模型效果。</p>
+</body>
+</html>
